@@ -1,0 +1,8 @@
+.env
+.git
+node_modules
+vendor
+.phpunit.result.cache
+storage/logs/*.log
+bootstrap/cache/*.php
+storage/framework/sql-metrics.json

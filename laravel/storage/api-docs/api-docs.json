@@ -1,0 +1,52 @@
+{
+    "openapi": "3.0.0",
+    "info": {
+        "title": "Laravel Products API",
+        "version": "1.0.0"
+    },
+    "paths": {
+        "/api/health": {
+            "get": {
+                "operationId": "b6de75f395398f167ff006b79ef66e22",
+                "responses": {
+                    "200": {
+                        "description": "API is running"
+                    }
+                }
+            }
+        },
+        "/api/products": {
+            "get": {
+                "operationId": "074a46414c7e2f0d085a6de4d14fc2cc",
+                "responses": {
+                    "200": {
+                        "description": "Paginated products"
+                    }
+                }
+            }
+        },
+        "/api/products/{product}/price": {
+            "get": {
+                "operationId": "975ac7f300ffc2a62dac11ef69524d95",
+                "parameters": [
+                    {
+                        "name": "product",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Product price"
+                    },
+                    "404": {
+                        "description": "Product not found"
+                    }
+                }
+            }
+        }
+    }
+}

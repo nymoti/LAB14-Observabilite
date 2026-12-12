@@ -1,0 +1,93 @@
+openapi: 3.0.3
+info:
+  title: Spring Boot Products API
+  version: 1.0.0
+servers:
+  - url: http://localhost:8081
+security:
+  - ApiKey: []
+paths:
+  /api/health:
+    get:
+      operationId: health
+      security: []
+      responses:
+        '200':
+          description: API is running
+  /api/products:
+    get:
+      operationId: listProducts
+      responses:
+        '200':
+          description: Product list
+    post:
+      operationId: createProduct
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProductInput'
+      responses:
+        '201':
+          description: Product created
+        '400':
+          description: Invalid input
+  /api/products/{id}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema: {type: integer, minimum: 1}
+    get:
+      operationId: showProduct
+      responses:
+        '200':
+          description: Product details
+        '404':
+          description: Product missing
+    put:
+      operationId: updateProduct
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProductInput'
+      responses:
+        '200':
+          description: Product updated
+        '400':
+          description: Invalid input
+    delete:
+      operationId: deleteProduct
+      responses:
+        '204':
+          description: Product deleted
+  /api/products/{id}/price:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema: {type: integer, minimum: 1}
+    get:
+      operationId: productPrice
+      responses:
+        '200':
+          description: Product price
+        '404':
+          description: Product missing
+components:
+  securitySchemes:
+    ApiKey:
+      type: apiKey
+      in: header
+      name: X-API-Key
+  schemas:
+    ProductInput:
+      type: object
+      required: [name, price, categoryId]
+      properties:
+        name: {type: string}
+        price: {type: number}
+        categoryId: {type: integer}
