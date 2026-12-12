@@ -1,0 +1,8 @@
+route:
+  receiver: demo-webhook
+  group_wait: 10s
+receivers:
+  - name: demo-webhook
+    webhook_configs:
+      - url: http://nodejs-backend:3000/alerts
+        send_resolved: true
